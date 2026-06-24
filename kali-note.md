@@ -7,7 +7,7 @@ I start with the reconnaissance to find the target's IP.
 ```bash 
 sudo netdiscover -r 192.168.1.0/24
 ```
-The result indicates the 4 ip address of 3 active end hosts in the LAN and 2 of ip (192.168.1.106 and 192.168.1.108) belong to Windows 7 and metasploit. 
+The result indicates the 4 ip address of 3 active end hosts in the LAN and 2 of ip (192.168.1.106 and 192.168.1.108) belong to Windows 7 and metasploit. Therefore, 192.168.107 is the ip address of the SickOs 1.1 
 
 ```bash
                      
@@ -21,9 +21,18 @@ The result indicates the 4 ip address of 3 active end hosts in the LAN and 2 of 
  192.168.1.108   00:50:56:b7:f3:65      1      60  VMware, Inc. 
 ```
 
+#Enumeration
 
-
-
+To double check the 192.168.1.107 ip address is the SickOs 1.1, I 
+```bash
+sudo nmap -sS -sV -O 192.168.1.107
+``` 
+in stead of 
+```bash
+sudo nmap -A -T4 -p- 192.168.1.07
+```
+As the -sS will conduct the nmap faster, less traffic and by -sV it will provided the service on that port.
+Instead of common nmap command -A -T4 -p- will take a long time for 65535 ports fully scanned aggressively 
 
 ```bash
 ┌──(kali㉿kali)-[~]
@@ -45,6 +54,13 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 19.56 seconds
 ```
+
+From the result of Nmap, I found that the target running 3 services
+  - SSH running on tcp port 22
+  - HTTP Proxy (squid) running on tcp port 3128
+  - CLosed HTTP Proxy on TCP port 8080
+
+From the 3 services, I 
 
 ```bash
 ┌──(kali㉿kali)-[~]
